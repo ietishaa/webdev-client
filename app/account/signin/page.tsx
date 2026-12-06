@@ -2,21 +2,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import usersData from "@/app/database/users.json";
-import { useAccountContext } from "@/app/AccountContext";
 
 export default function SignIn() {
   const [credentials, setCredentials] = useState({ username: "", password: "" });
-  const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
-  const signin = () => {
-    const user = usersData.find(
-      (u) => u.username === credentials.username && u.password === credentials.password
-    );
-    if (!user) return;
-    setCurrentUser(user as any);
-    router.push("/dashboard");
+  const signin = async () => {
+    const server = process.env.NEXT_PUBLIC_HTTP_SERVER;
+    const res = await fetch(`${server}/api/users/signin`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(credentials),
+    });
+    if (res.ok) {
+      router.push("/dashboard");
+    }
   };
 
   return (

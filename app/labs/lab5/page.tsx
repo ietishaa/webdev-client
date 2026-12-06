@@ -1,22 +1,35 @@
+async function safeFetch(url: string, isJson = true) {
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return isJson ? {} : "";
+    return isJson ? await res.json() : await res.text();
+  } catch {
+    return isJson ? {} : "";
+  }
+}
+
 export default async function Lab5() {
   const server = process.env.NEXT_PUBLIC_HTTP_SERVER;
 
-  const welcome = await fetch(`${server}/lab5/welcome`).then((r) => r.text());
-  const add = await fetch(`${server}/lab5/add/12/30`).then((r) => r.json());
-  const subtract = await fetch(`${server}/lab5/subtract/30/12`).then((r) => r.json());
-  const multiply = await fetch(`${server}/lab5/multiply/4/5`).then((r) => r.json());
-  const divide = await fetch(`${server}/lab5/divide/20/4`).then((r) => r.json());
-  const calcAdd = await fetch(`${server}/lab5/calculator?operation=add&a=7&b=8`).then((r) => r.json());
-  const calcSubtract = await fetch(`${server}/lab5/calculator?operation=subtract&a=10&b=3`).then((r) => r.json());
-  const calcMultiply = await fetch(`${server}/lab5/calculator?operation=multiply&a=6&b=6`).then((r) => r.json());
-  const calcDivide = await fetch(`${server}/lab5/calculator?operation=divide&a=100&b=5`).then((r) => r.json());
-  const assignment = await fetch(`${server}/lab5/assignment`).then((r) => r.json());
-  const assignmentTitle = await fetch(`${server}/lab5/assignment/title`).then((r) => r.text());
-  const moduleObj = await fetch(`${server}/lab5/module`).then((r) => r.json());
-  const moduleName = await fetch(`${server}/lab5/module/name`).then((r) => r.text());
-  const todos = await fetch(`${server}/lab5/todos`).then((r) => r.json());
-  const oneTodo = await fetch(`${server}/lab5/todos/1`).then((r) => r.json());
-  const completedTodos = await fetch(`${server}/lab5/todos?completed=true`).then((r) => r.json());
+  const welcome = await safeFetch(`${server}/lab5/welcome`, false);
+  const add = await safeFetch(`${server}/lab5/add/12/30`);
+  const subtract = await safeFetch(`${server}/lab5/subtract/30/12`);
+  const multiply = await safeFetch(`${server}/lab5/multiply/4/5`);
+  const divide = await safeFetch(`${server}/lab5/divide/20/4`);
+  const calcAdd = await safeFetch(`${server}/lab5/calculator?operation=add&a=7&b=8`);
+  const calcSubtract = await safeFetch(`${server}/lab5/calculator?operation=subtract&a=10&b=3`);
+  const calcMultiply = await safeFetch(`${server}/lab5/calculator?operation=multiply&a=6&b=6`);
+  const calcDivide = await safeFetch(`${server}/lab5/calculator?operation=divide&a=100&b=5`);
+  const assignment = await safeFetch(`${server}/lab5/assignment`);
+  const assignmentTitle = await safeFetch(`${server}/lab5/assignment/title`, false);
+  const moduleObj = await safeFetch(`${server}/lab5/module`);
+  const moduleName = await safeFetch(`${server}/lab5/module/name`, false);
+  const todos = await safeFetch(`${server}/lab5/todos`);
+  const oneTodo = await safeFetch(`${server}/lab5/todos/1`);
+  const completedTodos = await safeFetch(`${server}/lab5/todos?completed=true`);
+
+  const todosArray = Array.isArray(todos) ? todos : [];
+  const completedArray = Array.isArray(completedTodos) ? completedTodos : [];
 
   return (
     <div style={{ padding: 20 }}>
@@ -77,19 +90,19 @@ export default async function Lab5() {
       <h3>Remote Todos Array</h3>
       <a href={`${server}/lab5/todos`} target="_blank" rel="noreferrer">{`${server}/lab5/todos`}</a>
       <ul>
-        {todos.map((t: { _id: string; title: string; completed: boolean }) => (
+        {todosArray.map((t: { _id: string; title: string; completed: boolean }) => (
           <li key={t._id}>{t.title} - {t.completed ? "done" : "not done"}</li>
         ))}
       </ul>
 
       <h3>One Todo by ID</h3>
       <a href={`${server}/lab5/todos/1`} target="_blank" rel="noreferrer">{`${server}/lab5/todos/1`}</a>
-      <p>{oneTodo.title}</p>
+      <p>{oneTodo?.title}</p>
 
       <h3>Completed Todos</h3>
       <a href={`${server}/lab5/todos?completed=true`} target="_blank" rel="noreferrer">{`${server}/lab5/todos?completed=true`}</a>
       <ul>
-        {completedTodos.map((t: { _id: string; title: string }) => (
+        {completedArray.map((t: { _id: string; title: string }) => (
           <li key={t._id}>{t.title}</li>
         ))}
       </ul>

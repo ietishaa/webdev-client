@@ -1,10 +1,8 @@
-import enrollmentsData from "@/app/database/enrollments.json";
-import usersData from "@/app/database/users.json";
-
 export default async function PeopleTable({ params }: { params: Promise<{ cid: string }> }) {
   const { cid } = await params;
-  const enrolledIds = enrollmentsData.filter((e) => e.course === cid).map((e) => e.user);
-  const people = usersData.filter((u) => enrolledIds.includes(u._id));
+  const server = process.env.NEXT_PUBLIC_HTTP_SERVER;
+  const people = await fetch(`${server}/api/courses/${cid}/users`, { cache: "no-store" }).then((r) => r.json());
+
   return (
     <div id="wd-people">
       <table className="w-full border-collapse">
@@ -16,7 +14,7 @@ export default async function PeopleTable({ params }: { params: Promise<{ cid: s
           </tr>
         </thead>
         <tbody>
-          {people.map((p) => (
+          {people.map((p: { _id: string; firstName?: string; lastName?: string; email?: string; role?: string }) => (
             <tr key={p._id} className="hover:bg-gray-50">
               <td className="p-2 border">{p.firstName} {p.lastName}</td>
               <td className="p-2 border">{p.email}</td>

@@ -12,9 +12,10 @@ export default function Labs() {
         <li><Link href="/labs/lab3">Lab 3</Link></li>
         <li id="wd-lab4-link"><Link href="/labs/lab4">Lab 4</Link></li>
         <li><Link href="/labs/lab5">Lab 5</Link></li>
+        <li><Link href="/labs/lab6">Lab 6</Link></li>
         <li><a id="wd-github" href="https://github.com/ietishaa/webdev-client" target="_blank" rel="noreferrer">GitHub repo</a></li>
-        <li><a href="https://github.com/ietishaa/webdev-server" target="_blank" rel="noreferrer">Server GitHub repo</a></li>
-        <li><a href="https://webdev-server-pf33.onrender.com" target="_blank" rel="noreferrer">Server root URL</a></li>
+        <li><a href="https://github.com/ietishaa/webdev-server-ch6" target="_blank" rel="noreferrer">Server GitHub repo</a></li>
+        <li><a href="https://webdev-server-ch6-zr4k.onrender.com" target="_blank" rel="noreferrer">Server root URL</a></li>
       </ul>
     </div>
   );
